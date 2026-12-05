@@ -25,7 +25,7 @@ pip install -r requirements.txt
 
 1. **Service account key.** Copy the same `service_account.json` that HardBounceCheck and Engagement-Tracker use into this folder, or point `google.service_account_file` in `config.json` at it. It is gitignored.
 2. **Bounce database (optional).** `bounce_db` in `config.json` is set to `../../Old claude/Claude Hard Bounce Check/bounces.db` (relative to this folder). Change it if that file moves. If the file isn't there, the bounce check is skipped silently.
-3. **DKIM selectors.** `dkim_selectors` lists every DKIM key to check: `google2026` (Google Workspace, rotated to 2048-bit on 2026-10-27) and `brevo1`/`brevo2` (Brevo). If you add a sending service, add its selector there; its DNS record is named `<selector>._domainkey`.
+3. **DKIM selectors.** `dkim_selectors` lists every DKIM key to check: `google2026` (Google Workspace, rotated to 2048-bit on 2026-10-27). If you add a sending service, add its selector there; its DNS record is named `<selector>._domainkey`.
 
 ## Usage
 

@@ -215,7 +215,8 @@ def test_dkim_google_and_resend(cfg, tmp_path):
 
 
 def test_dkim_expected_provider_unconfigured(cfg, tmp_path):
-    t = {**root_target(cfg), "dkim_selectors": {"google2026": "Google Workspace"}}
+    t = {**root_target(cfg), "dkim_selectors": {"google2026": "Google Workspace"},
+         "dkim_expected_providers": ["Google Workspace", "Brevo"]}
     r = by_check(dkim.check_dkim(make_ctx(cfg, healthy_zone(), tmp_path), t))
     assert r["dkim.brevo"].status == WARN and "No DKIM selector configured for Brevo" in r["dkim.brevo"].title
 
