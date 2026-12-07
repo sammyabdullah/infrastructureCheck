@@ -122,7 +122,7 @@ def check_dmarc(ctx, target):
                           f"Alignment: DKIM {'strict' if adkim == 's' else 'relaxed'}, SPF {'strict' if aspf == 's' else 'relaxed'}",
                           observed=f"adkim={adkim},aspf={aspf}"))
 
-    out.extend(_check_report_uris(ctx, domain, host, tags, "rua", required=(domain == root)))
+    out.extend(_check_report_uris(ctx, domain, host, tags, "rua", required=(domain == root and ctx.cfg["dmarc"].get("require_rua", True))))
     out.extend(_check_report_uris(ctx, domain, host, tags, "ruf", required=False))
     return out
 

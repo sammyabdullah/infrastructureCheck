@@ -268,6 +268,16 @@ def test_dmarc_external_rua_deduped(cfg, tmp_path):
     assert len(r) == 1
 
 
+def test_dmarc_rua_optional_when_not_required(cfg, tmp_path):
+    zone = healthy_zone()
+    zone[("_dmarc." + ROOT, "TXT")] = ["v=DMARC1; p=reject; sp=reject"]
+    r = by_check(dmarc.check_dmarc(make_ctx(cfg, zone, tmp_path), root_target(cfg)))
+    assert r["dmarc.rua"].status == INFO          # require_rua is false in config.json
+    cfg["dmarc"]["require_rua"] = True
+    r = by_check(dmarc.check_dmarc(make_ctx(cfg, zone, tmp_path), root_target(cfg)))
+    assert r["dmarc.rua"].status == WARN
+
+
 def test_dmarc_subdomain_inherits(cfg, tmp_path):
     r = dmarc.check_dmarc(make_ctx(cfg, healthy_zone(), tmp_path), ses_target(cfg))
     assert r[0].status == PASS and "inherits" in r[0].title

@@ -37,7 +37,9 @@
   },
 
   "dmarc": {
-    "expected_policy": "reject"
+    "expected_policy": "reject",
+    "require_rua": false,
+    "_require_rua_note": "Daily DMARC aggregate reports turned off on purpose (Dec 2026): a missing rua= is INFO, not WARN. Set true to warn again."
   },
 
   "website_hosts": ["blossomstreetventures.com", "www.blossomstreetventures.com"],
